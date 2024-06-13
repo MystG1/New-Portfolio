@@ -1,0 +1,73 @@
+@import url("https://fonts.googleapis.com/css2?family=Koulen&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Gelasio:ital,wght@0,400..700;1,400..700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Karma:wght@300;400;500;600;700&display=swap");
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+/* hide scrollbar */
+::-webkit-scrollbar {
+  width: 0px;
+}
+
+/* Fix navbar */
+.fixedNavbar {
+  position: fixed;
+  width: 100%;
+  z-index: 1000;
+  top: 0;
+}
+/* fonts */
+.fontKoulen {
+  font-family: Koulen;
+}
+.fontGelasio {
+  font-family: Gelasio;
+}
+.fontRoboto {
+  font-family: Roboto;
+  font-weight: 500;
+  font-style: italic;
+}
+.fontRobotoLight {
+  font-family: Roboto;
+  font-weight: 200;
+  font-style: italic;
+}
+.fontKarma {
+  font-family: Karma;
+  font-weight: 600;
+}
+
+/* Home Wave background */
+.waveBackground {
+  background: linear-gradient(
+    315deg,
+    rgba(101, 0, 94, 1) 3%,
+    rgba(60, 132, 206, 1) 38%,
+    rgba(48, 238, 226, 1) 68%,
+    rgba(255, 25, 25, 1) 98%
+  );
+  animation: gradient 15s ease infinite;
+  background-size: 400% 400%;
+  background-attachment: fixed;
+}
+
+@keyframes gradient {
+  0% {
+    background-position: 0% 0%;
+  }
+  50% {
+    background-position: 100% 100%;
+  }
+  100% {
+    background-position: 0% 0%;
+  }
+}
