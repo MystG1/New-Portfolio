@@ -16,6 +16,25 @@ export default function WaveBackground() {
           </span>{" "}
           objectif.
         </p>
+        <div className="mt-8">
+          <div className="wave">
+            <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+              <path
+                d="M0,30 C150,70 350,0 600,30 C850,60 1050,20 1200,30 V150 H0 V30 Z"
+                fill="#EDEDED"
+              ></path>
+            </svg>
+          </div>
+
+          <div className="wave">
+            <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+              <path
+                d="M0,30 C150,70 350,0 600,30 C850,60 1050,20 1200,30 V150 H0 V30 Z"
+                fill="#EDEDED"
+              ></path>
+            </svg>
+          </div>
+        </div>
       </div>
     </div>
   );
