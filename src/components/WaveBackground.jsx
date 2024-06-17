@@ -4,7 +4,7 @@ export default function WaveBackground() {
       <div>
         <p className="fontRoboto text-customWhite text-5xl text-center pt-12 drop-shadow-black">
           Votre présence en ligne mérite <br />{" "}
-          <span className="text-black">d’être exeptionnelle.</span>
+          <span className="text-black">d’être exceptionnelle.</span>
         </p>
         <p className="fontRoboto text-customWhite text-2xl text-center pt-12 drop-shadow-black">
           <span className="fontRobotoLight">Découvrez comment mes </span>

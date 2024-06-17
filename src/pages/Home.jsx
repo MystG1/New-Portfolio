@@ -88,7 +88,7 @@ export default function Home() {
           <p className="text-3xl text-customWhite fontRobotoLight">
             Ferron Gaëtan
           </p>
-          <p className="text-xl text-customWhite fontRoboto">développeur web</p>
+          <p className="text-xl text-customWhite fontRoboto">Développeur web</p>
           <div className="bg-custom-gradient w-full mt-12 h-10 pt-5"></div>
           <div className="flex flex-col items-center gap-14">
             <div className="flex flex-col items-center">
@@ -150,6 +150,7 @@ export default function Home() {
               </p>
             </div>
           </div>
+          <div className="bg-custom-gradient w-full mt-12 h-10 pt-5"></div>
         </div>
       </div>
     </div>
