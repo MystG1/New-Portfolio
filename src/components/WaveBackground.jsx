@@ -1,7 +1,21 @@
+import { motion } from "framer-motion";
+
 export default function WaveBackground() {
   return (
     <div className="waveBackground h-96 mt-16">
-      <div>
+      <motion.div
+        animate={{
+          opacity: 1,
+          y: 0,
+        }}
+        transition={{
+          duration: 2,
+        }}
+        initial={{
+          opacity: 0,
+          y: -20,
+        }}
+      >
         <p className="fontRoboto text-customWhite text-5xl text-center pt-12 drop-shadow-black">
           Votre présence en ligne mérite <br />{" "}
           <span className="text-black">d’être exceptionnelle.</span>
@@ -35,7 +49,7 @@ export default function WaveBackground() {
             </svg>
           </div>
         </div>
-      </div>
+      </motion.div>
     </div>
   );
 }
