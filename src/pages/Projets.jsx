@@ -1,7 +1,39 @@
+import { useState } from "react";
 import Nav from "../components/Nav";
 import { motion } from "framer-motion";
+import PokemonDefault from "../components/Cards/PokemonDefault";
+import PokemonOnClick from "../components/Cards/PokemonOnClick";
+import JoinUpDefault from "../components/Cards/JoinUpDefault";
+import JoinUpOnClick from "../components/Cards/JoinUpOnClick";
+import PenduOnClick from "../components/Cards/PenduOnClick";
+import PenduDefault from "../components/Cards/PenduDefault";
 
 export default function Projets() {
+  const [pokemonCard, setPokemonCard] = useState(false);
+  const [joinUpCard, setJoinUpCard] = useState(false);
+  const [penduCard, setPenduCard] = useState(false);
+  const handlePokemonClick = () => {
+    setPokemonCard(true);
+  };
+
+  const handlePokemonExit = () => {
+    setPokemonCard(false);
+  };
+  const handleJoinUpClick = () => {
+    setJoinUpCard(true);
+  };
+
+  const handleJoinUpExist = () => {
+    setJoinUpCard(false);
+  };
+  const handlePenduClick = () => {
+    setPenduCard(true);
+  };
+
+  const handlePenduExist = () => {
+    setPenduCard(false);
+  };
+
   return (
     <div className="bg-customGrayLight">
       <div className="fixedNavbar ">
@@ -33,22 +65,13 @@ export default function Projets() {
             initial={{
               opacity: 0,
             }}
-            className=" w-72 h-96 rounded-xl flex flex-col items-center bg-customGray shadow-inner shadow-black"
+            className={` w-72 h-96 rounded-xl justify-center flex flex-col items-center ${
+              penduCard ? "cardBackground " : "bg-customGray"
+            } shadow-inner shadow-black`}
+            onMouseOver={handlePenduClick}
+            onMouseLeave={handlePenduExist}
           >
-            <img src="./pendu.png" alt="pendu" className="w-10" />
-            <p className="fontScopeOne text-customWhite text-center text-xl px-3">
-              <span className="text-customRed">Le pendu</span> a été mon tout
-              premier jeu, mais aussi mon premier site web. Créé en 2023, il
-              marque mes débuts dans le monde du développement. <br /> <br />{" "}
-              Projet validé et accessible via{" "}
-              <a
-                href="https://le-jeu-du-pendu.000webhostapp.com/"
-                className="text-customRed hover:drop-shadow-red hover:opacity-95 duration-150"
-                target="_blank"
-              >
-                ce lien
-              </a>
-            </p>
+            {penduCard ? <PenduOnClick /> : <PenduDefault />}
           </motion.div>
           <motion.div
             animate={{
@@ -76,28 +99,13 @@ export default function Projets() {
             initial={{
               opacity: 0,
             }}
-            className="w-[600px] h-[380px] rounded-xl flex flex-col items-center bg-customGray shadow-inner shadow-black"
+            className={`w-[600px] h-[380px] rounded-xl flex flex-col justify-center items-center ${
+              joinUpCard ? "cardBackground" : "bg-customGray"
+            } shadow-inner shadow-black`}
+            onMouseOver={handleJoinUpClick}
+            onMouseLeave={handleJoinUpExist}
           >
-            <img src="./hole.png" alt="hole" className="w-20 pt-3" />
-            <p className="text-customWhite fontKarma text-3xl pt-3">
-              Join Up !
-            </p>
-            <p className="fontScopeOne text-customWhite text-xl text-center px-3">
-              <span className="text-customRed">Join up</span> est le site que
-              j’ai présenté pour mon évaluation finale. <br /> <br />
-              Développé avec la technologie{" "}
-              <span className="text-customRed">Next.js</span>, ce projet m’a
-              permis de valider mon cursus et sera utilisé comme modèle vitrine
-              pour les autres étudiants. <br /> <br /> Projet validé et
-              accessible via{" "}
-              <a
-                href="https://join-up.vercel.app/"
-                className="text-customRed hover:drop-shadow-red hover:opacity-95 duration-150"
-                target="_blank"
-              >
-                ce lien
-              </a>
-            </p>
+            {joinUpCard ? <JoinUpOnClick /> : <JoinUpDefault />}
           </motion.div>
           <motion.div
             animate={{
@@ -188,24 +196,13 @@ export default function Projets() {
             initial={{
               opacity: 0,
             }}
-            className=" w-80 h-76  rounded-xl flex flex-col items-center bg-customGray shadow-inner shadow-black"
+            className={`w-80 h-[318px]  rounded-xl hover:cursor-default flex flex-col items-center justify-center ${
+              pokemonCard ? "cardBackground" : "bg-customGray"
+            } shadow-inner shadow-black`}
+            onMouseOver={handlePokemonClick}
+            onMouseLeave={handlePokemonExit}
           >
-            {" "}
-            <img src="./pokedex.png" alt="pokedex" className="w-40" />
-            <p className="fontScopeOne text-customWhite text-center text-xl px-3">
-              Nous avons eu pour projet de développer un{" "}
-              <span className="text-customRed">pokedex</span> regroupant les
-              pokémons existant et de permettre la création de son propre
-              pokémon. <br /> <br />
-              Projet validé et accessible via <br />
-              <a
-                href="https://pokedex-eee56.web.app/"
-                className="text-customRed hover:drop-shadow-red hover:opacity-95 duration-150"
-                target="_blank"
-              >
-                ce lien
-              </a>
-            </p>
+            {pokemonCard ? <PokemonOnClick /> : <PokemonDefault />}
           </motion.div>
           <motion.div
             animate={{

@@ -21,7 +21,20 @@ export default function Home() {
       <WaveBackground />
       <div className="bg-customGrayLight drop-shadow-black flex flex-col items-center">
         <div className=" w-9/12 pb-10 bg-customGray drop-shadow-black flex flex-col items-center ">
-          <div className="w-9/12">
+          <motion.div
+            animate={{
+              opacity: 1,
+              y: 0,
+            }}
+            transition={{
+              duration: 2,
+              delay: 1.5,
+            }}
+            initial={{
+              opacity: 0,
+            }}
+            className="w-9/12"
+          >
             <p className="fontRobotoLight text-customWhite text-4xl pt-5 text-center">
               Ce que je propose...
             </p>
@@ -97,7 +110,7 @@ export default function Home() {
                 </p>
               </div>
             </div>
-          </div>
+          </motion.div>
         </div>
         {/* Qui suis-je */}
         <div className="flex flex-col items-center bg-customGray w-full">

@@ -72,6 +72,32 @@ body {
 .fontScopeOne {
   font-family: Scope One;
 }
+/* Project card background */
+
+.cardBackground {
+  background: linear-gradient(
+    315deg,
+    #171717 48%,
+    #2c2828 58%,
+    #171717 88%,
+    #171717 98%
+  );
+  animation: gradient 30s ease infinite;
+  background-size: 400% 400%;
+  background-attachment: fixed;
+}
+
+@keyframes gradient {
+  0% {
+    background-position: 0% 0%;
+  }
+  50% {
+    background-position: 100% 100%;
+  }
+  100% {
+    background-position: 0% 0%;
+  }
+}
 
 /* Home Wave background */
 .waveBackground {
