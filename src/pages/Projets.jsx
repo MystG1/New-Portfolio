@@ -7,11 +7,17 @@ import JoinUpDefault from "../components/Cards/JoinUpDefault";
 import JoinUpOnClick from "../components/Cards/JoinUpOnClick";
 import PenduOnClick from "../components/Cards/PenduOnClick";
 import PenduDefault from "../components/Cards/PenduDefault";
+import ThreadOnClick from "../components/Cards/ThreadOnClick";
+import ThreadDefault from "../components/Cards/ThreadDefault";
+import TwitterOnClick from "../components/Cards/TwitterOnClick";
+import TwitterDefault from "../components/Cards/TwitterDefault";
 
 export default function Projets() {
   const [pokemonCard, setPokemonCard] = useState(false);
   const [joinUpCard, setJoinUpCard] = useState(false);
   const [penduCard, setPenduCard] = useState(false);
+  const [threadCard, setThreadCard] = useState(false);
+  const [twitterCard, setTwitterCard] = useState(false);
   const handlePokemonClick = () => {
     setPokemonCard(true);
   };
@@ -32,6 +38,22 @@ export default function Projets() {
 
   const handlePenduExist = () => {
     setPenduCard(false);
+  };
+
+  const handleThreadClick = () => {
+    setThreadCard(true);
+  };
+
+  const handleThreadExist = () => {
+    setThreadCard(false);
+  };
+
+  const handleTwitterClick = () => {
+    setTwitterCard(true);
+  };
+
+  const handleTwitterExist = () => {
+    setTwitterCard(false);
   };
 
   return (
@@ -164,23 +186,11 @@ export default function Projets() {
               initial={{
                 opacity: 0,
               }}
-              className=" w-72 h-[338px] rounded-xl flex flex-col items-center bg-customGray shadow-inner shadow-black mt-[-14px]"
+              className=" w-72 h-[338px] justify-center rounded-xl flex flex-col items-center bg-customGray shadow-inner shadow-black mt-[-14px]"
+              onMouseOver={handleThreadClick}
+              onMouseLeave={handleThreadExist}
             >
-              <img src="./threads.png" alt="threads" className="w-12 py-3" />
-              <p className="fontScopeOne text-customWhite text-center text-xl px-3">
-                Dans le cadre d’apprentissage de{" "}
-                <span className="text-customRed">React.js</span>, nous avons
-                réalisé un site reprenant les principes de{" "}
-                <span className="text-customRed">Threads.</span> <br /> <br />{" "}
-                Projet validé et accessible via{" "}
-                <a
-                  href="https://threads-one-sage.vercel.app/login"
-                  className="text-customRed hover:drop-shadow-red hover:opacity-95 duration-150"
-                  target="_blank"
-                >
-                  ce lien
-                </a>
-              </p>
+              {threadCard ? <ThreadOnClick /> : <ThreadDefault />}
             </motion.div>
           </div>
         </div>
@@ -228,22 +238,11 @@ export default function Projets() {
             initial={{
               opacity: 0,
             }}
-            className=" w-80 h-[298px] rounded-xl flex flex-col items-center bg-customGray shadow-inner shadow-black"
+            className=" w-80 h-[298px] rounded-xl justify-center flex flex-col items-center bg-customGray shadow-inner shadow-black"
+            onMouseOver={handleTwitterClick}
+            onMouseLeave={handleTwitterExist}
           >
-            <img src="/twitter.png" alt="twitter" className="w-20" />
-            <p className="fontScopeOne text-customWhite text-center text-xl px-3">
-              Comme premier réseau social, nous devions développer un site
-              identique au maximum à celui de{" "}
-              <span className="text-customRed">Twitter.</span> <br /> <br />{" "}
-              Projet validé et accessible via <br />
-              <a
-                href="https://twitter-2b0e9.web.app/"
-                className="text-customRed hover:drop-shadow-red hover:opacity-95 duration-150"
-                target="_blank"
-              >
-                ce lien
-              </a>
-            </p>
+            {twitterCard ? <TwitterOnClick /> : <TwitterDefault />}
           </motion.div>
         </div>
       </div>
