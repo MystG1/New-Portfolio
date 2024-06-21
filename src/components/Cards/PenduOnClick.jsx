@@ -6,7 +6,7 @@ export default function PenduOnClick() {
       <motion.div
         animate={{
           opacity: 1,
-          y: -20,
+          y: -15,
         }}
         transition={{
           duration: 0.5,
@@ -15,7 +15,7 @@ export default function PenduOnClick() {
           y: 120,
         }}
       >
-        <img src="./pendu.png" alt="pendu" className="w-10" />
+        <img src="./pendu2.png" alt="pendu" />
       </motion.div>
       <motion.p
         animate={{
@@ -42,6 +42,24 @@ export default function PenduOnClick() {
           ce lien
         </a>
       </motion.p>
+      <motion.div
+        animate={{
+          opacity: 1,
+          y: 80,
+          rotateZ: 0,
+        }}
+        transition={{
+          duration: 0.5,
+        }}
+        initial={{
+          y: -120,
+          rotateZ: -100,
+        }}
+        className="mt-[-86px]"
+      >
+        {" "}
+        <img src="./pendu3.png" alt="body" />
+      </motion.div>
     </div>
   );
 }

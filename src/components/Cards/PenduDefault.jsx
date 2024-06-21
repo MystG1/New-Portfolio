@@ -11,11 +11,11 @@ export default function PenduDefault() {
         duration: 0.5,
       }}
       initial={{
-        y: -120,
+        y: -83,
       }}
       className="flex flex-col items-center"
     >
-      <img src="./pendu.png" alt="pendu" className="w-10" />
+      <img src="./pendu1.png" alt="pendu" />
     </motion.div>
   );
 }
