@@ -12,7 +12,7 @@ export default function PenduOnClick() {
           duration: 0.5,
         }}
         initial={{
-          y: 120,
+          y: 80,
         }}
       >
         <img src="./pendu2.png" alt="pendu" />
@@ -53,7 +53,7 @@ export default function PenduOnClick() {
         }}
         initial={{
           y: -120,
-          rotateZ: -100,
+          rotateZ: -50,
         }}
         className="mt-[-86px]"
       >
