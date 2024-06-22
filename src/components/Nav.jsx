@@ -8,7 +8,7 @@ export default function Nav() {
           Ferron Gaëtan <span className="text-customRed">|</span>
         </p>
         <div className=" flex-1 flex items-center justify-center pl-56">
-          <img src="./lightning.png" alt="eclair" className="w-8" />
+          <img src="./lightning.png" alt="eclair" className="w-8 ml-[-25px]" />
         </div>
         <div className="fontKarma flex gap-14">
           <NavLink

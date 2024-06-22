@@ -8,7 +8,9 @@ import serveur from "/serveur.png";
 import flamme from "/flamme.png";
 import formation from "/formation.png";
 import entrepreneur from "/entrepreneur.png";
+import { useNavigate } from "react-router-dom";
 export default function Home() {
+  const navigate = useNavigate();
   const variants = {
     hidden: { opacity: 0, y: 50 },
     visible: { opacity: 1, y: 0 },
@@ -104,7 +106,10 @@ export default function Home() {
               <p className="fontRobotoLight text-customWhite opacity-75 text-2xl">
                 Pour toutes informations supplémentaires :
               </p>
-              <div className="bg-customRedButton w-3/6 h-16 flex justify-center items-center rounded-xl mt-5">
+              <div
+                className="bg-customRedButton w-3/6 h-16 flex justify-center items-center rounded-xl mt-5 hover:cursor-pointer hover:brightness-125 duration-500"
+                onClick={() => navigate("/contact")}
+              >
                 <p className="fontGelasio text-white text-3xl text-center">
                   Contactez-moi
                 </p>
@@ -186,7 +191,10 @@ export default function Home() {
                 </p>
               </motion.div>
             ))}
-            <div className="bg-customRedButton w-2/6 h-14 flex justify-center items-center rounded-xl mt-5">
+            <div
+              className="bg-customRedButton w-2/6 h-14 flex justify-center items-center rounded-xl mt-5 hover:cursor-pointer hover:brightness-125 duration-500"
+              onClick={() => navigate("/contact")}
+            >
               <p className="fontGelasio text-white text-2xl text-center">
                 Contactez-moi
               </p>

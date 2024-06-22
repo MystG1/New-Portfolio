@@ -11,6 +11,7 @@ import Contact from "./pages/Contact";
 import Main from "./layouts/Main";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import Registered from "./pages/Registered";
 
 function App() {
   const router = createBrowserRouter([
@@ -44,6 +45,14 @@ function App() {
           element: (
             <Suspense fallback={<div>Loading...</div>}>
               <Contact />
+            </Suspense>
+          ),
+        },
+        {
+          path: "registered",
+          element: (
+            <Suspense fallback={<div>Loading...</div>}>
+              <Registered />
             </Suspense>
           ),
         },
