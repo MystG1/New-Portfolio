@@ -1,6 +1,8 @@
 import { motion } from "framer-motion";
+import { useMediaQuery } from "react-responsive";
 
 export default function WaveBackground() {
+  const isMobile = useMediaQuery({ query: `(max-width: 839px)` });
   return (
     <div className="waveBackground h-96 mt-16">
       <motion.div
@@ -16,11 +18,19 @@ export default function WaveBackground() {
           y: -20,
         }}
       >
-        <p className="fontRoboto text-customWhite text-5xl text-center pt-12 drop-shadow-black">
+        <p
+          className={`fontRoboto text-customWhite ${
+            isMobile ? "text-3xl" : "text-5xl"
+          } text-center pt-12 drop-shadow-black`}
+        >
           Votre présence en ligne mérite <br />{" "}
           <span className="text-black">d’être exceptionnelle.</span>
         </p>
-        <p className="fontRoboto text-customWhite text-2xl text-center pt-12 drop-shadow-black">
+        <p
+          className={`fontRoboto text-customWhite  text-center ${
+            isMobile ? "text-xl pt-5" : "text-2xl pt-12"
+          } drop-shadow-black`}
+        >
           <span className="fontRobotoLight">Découvrez comment mes </span>
           compétences <span className="fontRobotoLight">
             en

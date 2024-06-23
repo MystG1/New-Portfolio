@@ -9,8 +9,10 @@ import flamme from "/flamme.png";
 import formation from "/formation.png";
 import entrepreneur from "/entrepreneur.png";
 import { useNavigate } from "react-router-dom";
+import { useMediaQuery } from "react-responsive";
 export default function Home() {
   const navigate = useNavigate();
+  const isMobile = useMediaQuery({ query: `(max-width: 839px)` });
   const variants = {
     hidden: { opacity: 0, y: 50 },
     visible: { opacity: 1, y: 0 },
@@ -37,7 +39,11 @@ export default function Home() {
             }}
             className="w-9/12"
           >
-            <p className="fontRobotoLight text-customWhite text-4xl pt-5 text-center">
+            <p
+              className={`fontRobotoLight text-customWhite ${
+                isMobile ? "text-xl" : "text-4xl"
+              } pt-5 text-center`}
+            >
               Ce que je propose...
             </p>
             {[
@@ -47,8 +53,9 @@ export default function Home() {
                 title: "Web design",
                 description:
                   "Imagination et création d’un design moderne et unique qui répond à votre charte graphique et assure à vos clients une expérience utilisateur irréprochable. (création de logo et éléments graphiques)",
-                className: "ml-20",
-                imgClass: "w-24 h-28",
+                className: isMobile ? "" : "ml-20",
+                imgClass: isMobile ? "w-12 h-22" : "w-24 h-28",
+                textAlign: isMobile ? "text-center" : "",
               },
               {
                 img: ordinateur,
@@ -56,9 +63,9 @@ export default function Home() {
                 title: "Développement",
                 description:
                   "Développement de votre site internet à l’aide des dernières technologies et bonnes pratiques pour assurer un code de qualité et un site fonctionnel.",
-                className: "ml-auto mr-20",
-                imgClass: "pl-4 h-28",
-                textAlign: "text-right",
+                className: isMobile ? "" : "ml-auto mr-20",
+                imgClass: isMobile ? "h-14" : " h-28",
+                textAlign: isMobile ? "text-center" : "text-right",
               },
               {
                 img: maintenance,
@@ -66,8 +73,9 @@ export default function Home() {
                 title: "Maintenance",
                 description:
                   "Etude et réparation de votre site internet pour quelconque dysfonctionnement afin de fournir à votre entreprise un outil de travail efficace et qui ne comporte aucun problème.",
-                className: "ml-20",
-                imgClass: "w-24 h-24",
+                className: isMobile ? "" : "ml-20",
+                imgClass: isMobile ? "w-12 h-12" : "w-24 h-24",
+                textAlign: isMobile ? "text-center" : "",
               },
               {
                 img: serveur,
@@ -75,14 +83,18 @@ export default function Home() {
                 title: "Hébergement",
                 description:
                   "Prise en charge de l’hébergement de votre site internet auprès de services tiers pour vous faire économiser le plus de temps possible.",
-                className: "ml-auto mr-20",
-                imgClass: "pl-4 h-28",
-                textAlign: "text-right",
+                className: isMobile ? "" : "ml-auto mr-20",
+                imgClass: isMobile ? "h-14" : " h-28",
+                textAlign: isMobile ? "text-center" : "text-right",
               },
             ].map((section, index) => (
               <motion.div
                 key={index}
-                className={`flex border-b-2 border-customRed pb-5 items-center w-3/6 pt-11 ${section.className}`}
+                className={`flex ${
+                  isMobile ? "flex-col items-center" : "w-3/6"
+                } border-b-2 border-customRed pb-5 items-center  pt-11 ${
+                  section.className
+                }`}
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true, amount: 1 }}
@@ -95,7 +107,9 @@ export default function Home() {
                   className={section.imgClass}
                 />
                 <div
-                  className={`flex flex-col items-start text-customWhite text-xl pl-8 ${section.textAlign}`}
+                  className={`flex flex-col  text-customWhite ${
+                    isMobile ? "" : "text-xl"
+                  } ${isMobile ? "" : "pl-8"} ${section.textAlign}`}
                 >
                   <p className="fontRoboto">{section.title}</p>
                   <p className="fontRobotoLight">{section.description}</p>
@@ -103,14 +117,24 @@ export default function Home() {
               </motion.div>
             ))}
             <div className="flex flex-col items-center pt-6">
-              <p className="fontRobotoLight text-customWhite opacity-75 text-2xl">
+              <p
+                className={`fontRobotoLight text-customWhite opacity-75 ${
+                  isMobile ? "text-center" : "text-2xl"
+                } `}
+              >
                 Pour toutes informations supplémentaires :
               </p>
               <div
-                className="bg-customRedButton w-3/6 h-16 flex justify-center items-center rounded-xl mt-5 hover:cursor-pointer hover:brightness-125 duration-500"
+                className={`bg-customRedButton ${
+                  isMobile ? "w-5/6 h-10" : "w-3/6 h-16"
+                } flex justify-center items-center rounded-xl mt-5 hover:cursor-pointer hover:brightness-125 duration-500`}
                 onClick={() => navigate("/contact")}
               >
-                <p className="fontGelasio text-white text-3xl text-center">
+                <p
+                  className={`fontGelasio text-white ${
+                    isMobile ? "" : "text-3xl"
+                  } text-center`}
+                >
                   Contactez-moi
                 </p>
               </div>
@@ -171,7 +195,9 @@ export default function Home() {
             ].map((section, index) => (
               <motion.div
                 key={index}
-                className="flex flex-col items-center w-3/6"
+                className={`flex flex-col items-center ${
+                  isMobile ? "" : "w-3/6"
+                }`}
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true, amount: 0.5 }}
@@ -186,16 +212,26 @@ export default function Home() {
                 <p className="text-xl text-customWhite fontRoboto pt-2">
                   {section.title}
                 </p>
-                <p className="text-xl text-customWhite fontRobotoLight text-center pt-2 border-b-2 border-customRed pb-10">
+                <p
+                  className={` ${
+                    isMobile ? "" : "text-xl"
+                  } text-customWhite fontRobotoLight text-center pt-2 border-b-2 border-customRed pb-10`}
+                >
                   {section.description}
                 </p>
               </motion.div>
             ))}
             <div
-              className="bg-customRedButton w-2/6 h-14 flex justify-center items-center rounded-xl mt-5 hover:cursor-pointer hover:brightness-125 duration-500"
+              className={`bg-customRedButton ${
+                isMobile ? "w-5/6 h-10" : "w-2/6 h-16"
+              } flex justify-center items-center rounded-xl mt-5 hover:cursor-pointer hover:brightness-125 duration-500`}
               onClick={() => navigate("/contact")}
             >
-              <p className="fontGelasio text-white text-2xl text-center">
+              <p
+                className={`fontGelasio text-white ${
+                  isMobile ? "" : "text-3xl"
+                } text-center`}
+              >
                 Contactez-moi
               </p>
             </div>

@@ -7,8 +7,10 @@ import { useNavigate } from "react-router-dom";
 import app from "../../firebase";
 import { SocialIcon } from "react-social-icons";
 import { motion } from "framer-motion";
+import { useMediaQuery } from "react-responsive";
 
 export default function Contact() {
+  const isMobile = useMediaQuery({ query: `(max-width: 839px)` });
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
   const invalidCharsRegex = /^[^<>/&#]*$/;
@@ -48,7 +50,7 @@ export default function Contact() {
       </p>
       <div className="bg-custom-gradient w-full h-10 pt-5"></div>
       <div className="flex flex-col items-center">
-        <div className="h-screen bg-customGray w-9/12 pb-10 drop-shadow-black">
+        <div className="h-full bg-customGray w-9/12 pb-10 drop-shadow-black">
           <motion.form
             animate={{
               opacity: 1,
@@ -64,7 +66,11 @@ export default function Contact() {
             className="flex flex-col items-center"
           >
             <div className="flex flex-col">
-              <div className="flex gap-56 pt-6 ">
+              <div
+                className={`flex ${
+                  isMobile ? "gap-4 flex-col" : "gap-56"
+                } pt-6 `}
+              >
                 <div className="flex flex-col items-center ">
                   <p className=" text-slate-100 fontRoboto pb-">Prénom</p>
                   <input
@@ -77,7 +83,9 @@ export default function Contact() {
                       },
                     })}
                     maxLength={"20"}
-                    className=" text-slate-100 fontRoboto text-center rounded-xl w-[250px] px-3 py-2 bg-customGrayLight shadow-inner shadow-black border-b border-customRed "
+                    className={` text-slate-100 fontRoboto text-center rounded-xl ${
+                      isMobile ? "" : "w-[250px]"
+                    }  py-2 bg-customGrayLight shadow-inner shadow-black border-b border-customRed`}
                   />
                   {errors.nickname && (
                     <p className="error fontRoboto text-customRed pt-1">
@@ -97,7 +105,9 @@ export default function Contact() {
                       },
                     })}
                     maxLength={"20"}
-                    className=" text-slate-100 fontRoboto text-center rounded-xl w-[250px] py-2 bg-customGrayLight shadow-inner shadow-black border-b border-customRed "
+                    className={` text-slate-100 fontRoboto text-center rounded-xl ${
+                      isMobile ? "" : "w-[250px]"
+                    } py-2 bg-customGrayLight shadow-inner shadow-black border-b border-customRed `}
                   />
                   {errors.lastname && (
                     <p className="error fontRoboto text-customRed pt-1">
@@ -148,7 +158,9 @@ export default function Contact() {
               </div>
               <button
                 type="submit"
-                className="bg-customRedButton fontGelasio text-slate-100 text-2xl w-2/6 h-16 flex justify-center items-center rounded-xl mx-auto mt-12 mb-10 hover:cursor-pointer hover:brightness-125 duration-500"
+                className={`bg-customRedButton fontGelasio text-slate-100 ${
+                  isMobile ? "w-full text-xl" : "text-2xl w-2/6"
+                }  h-16 flex justify-center items-center rounded-xl mx-auto mt-12 mb-10 hover:cursor-pointer hover:brightness-125 duration-500`}
               >
                 {loading ? (
                   <div className="flex items-center justify-center">
@@ -180,10 +192,14 @@ export default function Contact() {
             }}
             className="flex flex-col items-center pt-10"
           >
-            <p className="fontRobotoLight text-3xl text-customWhite pb-3">
+            <p
+              className={`fontRobotoLight ${
+                isMobile ? "text-xl" : "text-3xl"
+              } text-customWhite pb-3`}
+            >
               Mes réseaux
             </p>
-            <div className="w-6/12 border-y border-customRed py-3 flex justify-center gap-10 ">
+            <div className="w-6/12 border-y min-w-56 border-customRed py-3 flex justify-center gap-10 ">
               <SocialIcon
                 url="https://github.com/MystG1"
                 bgColor="#B00633"
@@ -213,11 +229,19 @@ export default function Contact() {
                 className="hover:brightness-125 duration-500"
               />
             </div>
-            <p className="fontRobotoLight text-customWhite text-lg pt-3">
+            <p
+              className={`fontRobotoLight text-customWhite ${
+                isMobile ? "text-sm text-center" : "text-lg"
+              } pt-3`}
+            >
               Vous pouvez aussi me contacter directement par mail à l’adresse
               suivante{" "}
             </p>
-            <p className="text-customRed text-xl fontKarma pt-1">
+            <p
+              className={`text-customRed ${
+                isMobile ? "" : "text-xl"
+              } fontKarma pt-1`}
+            >
               contact@gaetan-ferron.com
             </p>
           </motion.div>
