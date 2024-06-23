@@ -21,39 +21,42 @@ export default function ProjectsPhone() {
 
   const handlePokemonClick = () => {
     setPokemonCard(true);
-  };
-  const handlePokemonExit = () => {
-    setPokemonCard(false);
-  };
-  const handleJoinUpClick = () => {
-    setJoinUpCard(true);
-  };
-
-  const handleJoinUpExist = () => {
     setJoinUpCard(false);
-  };
-  const handlePenduClick = () => {
-    setPenduCard(true);
+    setPenduCard(false);
+    setThreadCard(false);
+    setTwitterCard(false);
   };
 
-  const handlePenduExist = () => {
+  const handleJoinUpClick = () => {
+    setPokemonCard(false);
+    setJoinUpCard(true);
     setPenduCard(false);
+    setThreadCard(false);
+    setTwitterCard(false);
+  };
+
+  const handlePenduClick = () => {
+    setPokemonCard(false);
+    setJoinUpCard(false);
+    setPenduCard(true);
+    setThreadCard(false);
+    setTwitterCard(false);
   };
 
   const handleThreadClick = () => {
+    setPokemonCard(false);
+    setJoinUpCard(false);
+    setPenduCard(false);
     setThreadCard(true);
-  };
-
-  const handleThreadExist = () => {
-    setThreadCard(false);
+    setTwitterCard(false);
   };
 
   const handleTwitterClick = () => {
+    setPokemonCard(false);
+    setJoinUpCard(false);
+    setPenduCard(false);
+    setThreadCard(false);
     setTwitterCard(true);
-  };
-
-  const handleTwitterExist = () => {
-    setTwitterCard(false);
   };
   return (
     <div className="flex flex-col items-center pt-20">
@@ -85,8 +88,7 @@ export default function ProjectsPhone() {
           opacity: 0,
         }}
         className=" w-72 h-52 mb-5 shadow-black shadow-[inset_0_4px_10px_rgba(0,0,0,0.6)] rounded-xl bg-customGray flex flex-col justify-center"
-        onMouseOver={handlePenduClick}
-        onMouseLeave={handlePenduExist}
+        onClick={handlePenduClick}
       >
         {penduCard ? <PenduOnClickPhone /> : <PenduDefaultPhone />}
       </motion.div>
@@ -102,8 +104,7 @@ export default function ProjectsPhone() {
           opacity: 0,
         }}
         className=" w-72 h-72 mb-5 shadow-black shadow-[inset_0_4px_10px_rgba(0,0,0,0.6)] rounded-xl bg-customGray flex flex-col justify-center"
-        onMouseOver={handleJoinUpClick}
-        onMouseLeave={handleJoinUpExist}
+        onClick={handleJoinUpClick}
       >
         {joinUpCard ? <JoinUpOnClickPhone /> : <JoinUpDefaultPhone />}
       </motion.div>
@@ -119,8 +120,7 @@ export default function ProjectsPhone() {
           opacity: 0,
         }}
         className=" w-72 h-72 mb-5 shadow-black shadow-[inset_0_4px_10px_rgba(0,0,0,0.6)] rounded-xl  bg-customGray flex flex-col justify-center"
-        onMouseOver={handleThreadClick}
-        onMouseLeave={handleThreadExist}
+        onClick={handleThreadClick}
       >
         {threadCard ? <ThreadOnClickPhone /> : <ThreadDefaultPhone />}
       </motion.div>
@@ -136,8 +136,7 @@ export default function ProjectsPhone() {
           opacity: 0,
         }}
         className=" w-72 h-52 mb-5 shadow-black shadow-[inset_0_4px_10px_rgba(0,0,0,0.6)] rounded-xl bg-customGray flex flex-col justify-center"
-        onMouseOver={handlePokemonClick}
-        onMouseLeave={handlePokemonExit}
+        onClick={handlePokemonClick}
       >
         {pokemonCard ? <PokemonOnClickPhone /> : <PokemonDefaultPhone />}
       </motion.div>
@@ -153,8 +152,7 @@ export default function ProjectsPhone() {
           opacity: 0,
         }}
         className=" w-72 h-52 mb-5 shadow-black shadow-[inset_0_4px_10px_rgba(0,0,0,0.6)] rounded-xl bg-customGray flex flex-col justify-center"
-        onMouseOver={handleTwitterClick}
-        onMouseLeave={handleTwitterExist}
+        onClick={handleTwitterClick}
       >
         {twitterCard ? <TwitterOnClickPhone /> : <TwitterDefaultPhone />}
       </motion.div>

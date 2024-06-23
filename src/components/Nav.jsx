@@ -114,7 +114,7 @@ export default function Nav() {
                 <p className=" text-xs">Contact</p>
               </div>
             ) : (
-              "contact"
+              "Contact"
             )}
           </NavLink>
         </div>
