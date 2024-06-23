@@ -192,7 +192,9 @@ export default function Projets() {
                 initial={{
                   opacity: 0,
                 }}
-                className=" w-72 h-[338px] justify-center rounded-xl flex flex-col items-center bg-customGray shadow-inner shadow-black mt-[-14px]"
+                className={` ${
+                  threadCard ? "cardBackground" : ""
+                } w-72 h-[338px] justify-center rounded-xl flex flex-col items-center bg-customGray shadow-inner shadow-black mt-[-14px]`}
                 onMouseOver={handleThreadClick}
                 onMouseLeave={handleThreadExist}
               >
@@ -244,7 +246,9 @@ export default function Projets() {
               initial={{
                 opacity: 0,
               }}
-              className=" w-80 h-[298px] rounded-xl justify-center flex flex-col items-center bg-customGray shadow-inner shadow-black"
+              className={`${
+                twitterCard ? "cardBackground" : ""
+              } w-80 h-[298px] rounded-xl justify-center flex flex-col items-center bg-customGray shadow-inner shadow-black`}
               onMouseOver={handleTwitterClick}
               onMouseLeave={handleTwitterExist}
             >

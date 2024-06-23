@@ -77,12 +77,12 @@ body {
 .cardBackground {
   background: linear-gradient(
     315deg,
-    #171717 48%,
+    #171717 0%,
     #2c2828 58%,
     #171717 88%,
     #171717 98%
   );
-  animation: gradient 30s ease infinite;
+  animation: gradient 25s ease infinite;
   background-size: 400% 400%;
   background-attachment: fixed;
 }
